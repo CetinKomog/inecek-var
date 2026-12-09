@@ -51,6 +51,10 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## Source
+
+The shared engine and build pipeline are in [`source/`](source/) (`python3 source/build.py`).
+
 ## Status
 
 Playtesting phase. Next: native Android packaging (Capacitor), real ad/IAP SDKs, new mid-game mechanics.
