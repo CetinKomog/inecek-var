@@ -21,11 +21,19 @@ def frjs():
    for(const k in o){if(k==='en'||k==='tr'||k==='fr')continue;try{walk(o[k],d+1)}catch(e){}}};
  const R=[];try{R.push(T)}catch(e){}try{R.push(UT)}catch(e){}try{R.push(G)}catch(e){}try{R.push(AT)}catch(e){}try{R.push(AT2)}catch(e){}try{R.push(KIND)}catch(e){}try{R.push(NUMW)}catch(e){}
  R.forEach(r=>walk(r,0));
- try{T.tr.lang='English';T.en.lang='Français';T.fr.lang='Türkçe'}catch(e){}
+ try{T.tr.lang='🌐 Dil';T.en.lang='🌐 Language';T.fr.lang='🌐 Langue'}catch(e){}
  try{if(G.t&&G.t.fr)G.t.fr.stops=STOPS[G.t.en.stop]||G.t.fr.stop.toLowerCase()}catch(e){}
  try{G.ranks.forEach(r=>{if(r.length<4)r.push(trS(r[2]))})}catch(e){}
- if(!save.langSet){if(!save.lvl&&!save.pax){const n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();save.lang=n.startsWith('tr')?'tr':n.startsWith('fr')?'fr':'en'}save.langSet=1;store()}
- if(!T[save.lang])save.lang='en';
+ if(!save.langSet){if(!save.lvl&&!save.pax)save.lang='tr';save.langSet=1;store()}
+ if(!T[save.lang])save.lang='tr';
+ try{const LB=$('bLang'),cyc=LB.onclick,PRE={tr:'fr',en:'tr',fr:'en'},NM=[['tr','🇹🇷  Türkçe'],['en','🇬🇧  English'],['fr','🇫🇷  Français']],TT={tr:'Dil',en:'Language',fr:'Langue'};
+  const setL=l=>{if(l===save.lang)return;save.lang=PRE[l];cyc.call(LB)};
+  window.langPick=after=>{popup('🌐 '+TT[save.lang],'',NM.map(([k,n])=>`<button class="setR" data-l="${k}"><span>${n}</span><b>${k===save.lang?'✓':''}</b></button>`).join(''),({tr:'Kapat',en:'Close',fr:'Fermer'})[save.lang],()=>{after&&after()});
+   try{$('popText').classList.add('hide')}catch(e){}
+   document.querySelectorAll('#pop [data-l]').forEach(b=>b.onclick=()=>{try{buzz(8)}catch(e){}setL(b.dataset.l);show('pop',false);after?after():0})};
+  LB.onclick=()=>langPick();
+  document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('#sLang');if(!r)return;e.stopImmediatePropagation();e.preventDefault();langPick(()=>openSettings())},true);
+ }catch(e){console.warn('langPick',e)}
 })();
 '''%(json.dumps(nb(fr_map.S),ensure_ascii=False),json.dumps({k:nb(v) for k,v in fr_map.A.items()},ensure_ascii=False),json.dumps(nb(fr_map.F),ensure_ascii=False),json.dumps(fr_map.STOPS,ensure_ascii=False))
 TERN={"'Bölüm ':'Level '":"'Niveau '","'PERON ':'BAY '":"'QUAI '","'OTOBÜS':'CITY BUS'":"'BUS'","'MİDİBÜS':'MIDIBUS'":"'MIDIBUS'","'DURAK':'STOP'":"'ARRÊT'","'DOLMUŞ':'DOLMUS'":"'DOLMUŞ'","'BEKLEYENLER':'WAITING'":"'EN ATTENTE'","'+Peron':'+Bay'":"'+Quai'","'Test kaydını kopyala':'Copy playtest log'":"'Copier le journal de test'","'Test kaydı kopyalandı':'Playtest log copied'":"'Journal de test copié'"}
