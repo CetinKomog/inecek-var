@@ -13,6 +13,7 @@ The same `source/` folder lives in all three repos; one build produces all three
 | `aud.js` | Audience layer: settings, colour-blind mode, hints, adaptive difficulty, daily level, parental gate, album, visual tutorials |
 | `juice.js` | Synthesized SFX, hit-stop, screen shake, adaptive resolution |
 | `ads.js` | Rewarded / interstitial ads + remove-ads purchase (native bridge or web mock), playtest log |
+| `frgen.py`, `fr_map.py` | French locale: translation table and runtime installer |
 | `music.js` | Generative per-city music, skylines, weather |
 | `sims.js` | Test bots and solver used to validate levels (test build only) |
 | `shared.css`, `shared.html` | Shared UI |

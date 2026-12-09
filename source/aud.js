@@ -111,8 +111,8 @@ function openSettings(){const u=at(),S_=save.set,row=(id,l,v)=>`<button class="s
 const _ps=popup;popup=function(...a){$('popText').classList.remove('hide');_ps(...a)};
 
 /* --- album (kids) --- */
-function ringThumb(t,dim){const c=document.createElement('canvas'),z=2;c.width=c.height=64*z;c.style.width=c.style.height='64px';const g=c.getContext('2d'),s=ringSpr(t),sc=Math.min(56/s.w,56/s.h)*1.4;
-  if(dim)g.filter='brightness(0) opacity(.28)';g.drawImage(s,(64-s.w*sc)/2*z,(64-s.h*sc)/2*z,s.w*sc*z,s.h*sc*z);return c}
+function ringThumb(t,dim){const c=document.createElement('canvas'),z=2;c.width=c.height=64*z;c.style.width=c.style.height='64px';const g=c.getContext('2d'),r=ringBake(t),s=r.back,sc=Math.min(60/s.w,60/s.h);
+  if(dim)g.filter='brightness(0) opacity(.28)';for(const L of [r.back,r.front])g.drawImage(L,(64-s.w*sc)/2*z,(64-s.h*sc)/2*z,s.w*sc*z,s.h*sc*z);return c}
 function newKindPop(nw){if(state!=='play')return;const t=nw[0],K=KIND[t];popup(at().newT,K[save.lang]||K.tr||'','<div id="nkArt" class="nk"></div>',ut().ok,()=>{});$('nkArt').appendChild(ringThumb(t));snd(880,.12,'triangle',.1);snd(1175,.16,'triangle',.1,0,.12);praise(true);if(nw.length>1)$('popBtn').onclick=()=>{show('pop',false);newKindPop(nw.slice(1))}}
 function openAlbum(){const all=KIND.map((_,i)=>i).filter(i=>i!==MYS),u=at();
   popup(u.albumT,u.albumX(all.filter(i=>save.found.includes(i)).length,all.length),'<div class="album" id="albumG"></div>',u.close,()=>{});

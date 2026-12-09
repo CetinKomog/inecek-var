@@ -13,7 +13,7 @@ A bus-jam style sorting puzzle set at a Turkish dolmuş stop.
 | Genre | Bus jam / sorting |
 | Target audience | All ages |
 | Levels | 120 (6 cities × 2 districts × 10) |
-| Languages | Turkish, English |
+| Languages | Turkish, English, French |
 | Tech | HTML5 Canvas 2D, Web Audio API, vanilla JavaScript |
 
 ## How to play

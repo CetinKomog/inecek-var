@@ -1,11 +1,12 @@
 import os,sys
 B=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,B)
-os.makedirs(B+'/../dist/inecek-var',exist_ok=True);os.makedirs(B+'/../dist/cay-ocagi',exist_ok=True);os.makedirs(B+'/../dist/simitci',exist_ok=True)
+for _g in ['inecek-var','cay-ocagi','simitci']:os.makedirs(B+'/../dist/'+_g,exist_ok=True)
+import frgen
 import re,sys
 import extras
-prog=open(B+'/music.js').read()+'\n'+open(B+'/prog.js').read()+'\n'+open(B+'/aud.js').read()+'\n'+open(B+'/juice.js').read()+'\n'+open(B+'/ads.js').read()
-import audg
+prog=open(B+'/music.js').read()+'\n'+open(B+'/prog.js').read()+'\n'+open(B+'/aud.js').read()+'\n'+open(B+'/juice.js').read()+'\n'+open(B+'/ads.js').read()+'\n'+frgen.frjs()
+import audg,frgen
 COMMON=[("function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;","function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;juTick(dt);perfTick(now);if(JU.stop>0){JU.stop-=dt;dt*=.12}"),
  ("DPR=Math.min(devicePixelRatio||1,","DPR=Math.min(devicePixelRatio||1,window.DPRCAP||(window.DPRCAP=+localStorage.getItem('dprcap')||((navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=4?2:9)),")]
 AUDG={'inecek-var':audg.INECEK,'cay-ocagi':audg.CAY,'simitci':audg.SIMIT}
@@ -40,6 +41,8 @@ def build(src,out,theme,glue,patches):
     s=s[:a]+glue+'\n'+prog+'\ntexts();gen(0);requestAnimationFrame(loop);'+s[b+len('texts();gen(save.lvl);requestAnimationFrame(loop);'):]
     s=s.replace("if(state!=='logo'&&state!=='menu')update(dt);else clock+=dt;draw();","if(state==='map'){requestAnimationFrame(loop);return}if(state!=='logo'&&state!=='menu')update(dt);else clock+=dt;draw();",1)
     s=s.replace('</div></div>\n\n<script>','</div></div>\n\n<script>')
+    s,left=frgen.post(s)
+    if left:print('UNHANDLED',out,left[:5])
     open(out,'w').write(s)
     js=re.findall(r'<script>(.*?)</script>',s,re.S)[-1]
     open('/tmp/g.js','w').write(js)
