@@ -116,3 +116,6 @@ CSS+=r'''
 #adClose{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#111;font-size:16px;font-weight:800}
 #bX2{margin-bottom:2px}
 '''
+CSS+=r'''
+#lvl{white-space:nowrap}
+'''
