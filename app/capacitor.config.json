@@ -1,0 +1,19 @@
+{
+  "appId": "com.komog.inecekvar",
+  "appName": "İnecek Var!",
+  "webDir": "www",
+  "backgroundColor": "#12151b",
+  "android": {
+    "backgroundColor": "#12151b"
+  },
+  "plugins": {
+    "SystemBars": {
+      "hidden": true,
+      "style": "DARK"
+    },
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK"
+    }
+  }
+}

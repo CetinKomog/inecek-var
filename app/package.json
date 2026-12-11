@@ -1,0 +1,25 @@
+{
+  "name": "inecek-var-app",
+  "version": "1.0.0",
+  "description": "İnecek Var! Android wrapper (Capacitor)",
+  "scripts": {
+    "www": "node scripts/prepare-www.mjs",
+    "icons": "node scripts/make-icons.mjs && capacitor-assets generate --android && node scripts/make-icons.mjs --mipmaps",
+    "sync": "npm run www && cap sync android",
+    "patch": "node scripts/patch-android.mjs",
+    "build": "npm run sync && npm run patch && cd android && gradlew.bat bundleRelease"
+  },
+  "type": "module",
+  "dependencies": {
+    "@capacitor-community/admob": "^9.0.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0"
+  },
+  "private": true
+}
