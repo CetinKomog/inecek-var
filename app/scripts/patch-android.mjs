@@ -25,7 +25,10 @@ edit(join(main, 'AndroidManifest.xml'), s => {
 
 /* ---- app/build.gradle: version, AdMob app id from admob.config.json, release signing ---- */
 edit(join(A, 'build.gradle'), s => {
-  s = s.replace(/versionCode \d+/, 'versionCode 1').replace(/versionName "[^"]*"/, 'versionName "1.0.0"');
+  // versionCode / versionName are bumped by hand in build.gradle; do not reset them here.
+  // R8 must stay OFF for release: Capacitor uses reflection (plugins, Bridge) and obfuscation crashes the app at launch.
+  s = s.replace(/minifyEnabled true/g, 'minifyEnabled false');
+  if (!s.includes('shrinkResources')) s = s.replace(/(\n(\s*)minifyEnabled false)/, '$1\n$2shrinkResources false');
   if (!s.includes('admob_app_id')) s = must(s, /testInstrumentationRunner .*\n/, 'defaultConfig').replace(/(testInstrumentationRunner .*\n)/, '$1        // AdMob application ID comes from app/admob.config.json (single place for all ad IDs)\n        resValue "string", "admob_app_id", new groovy.json.JsonSlurper().parse(rootProject.file("../admob.config.json")).appId\n');
   if (!s.includes('signingConfigs')) {
     s = s.replace(/(\n\s*buildTypes \{)/, `

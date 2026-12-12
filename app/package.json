@@ -1,6 +1,6 @@
 {
   "name": "inecek-var-app",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "İnecek Var! Android wrapper (Capacitor)",
   "scripts": {
     "www": "node scripts/prepare-www.mjs",
