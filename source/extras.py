@@ -326,7 +326,7 @@ function drawPole(i){
   for(const it of p.s){const pop=it.rv>0?1+.22*Math.sin(it.rv/.4*Math.PI):1,sc=1.28*pop*(p.done?1+p.glow*.1:1)*(BIGK.has(it.t)?1.17:MINIK.has(it.t)?.7:1),rx=it.x-px[i]+x,l=it.land>0?Math.sin(it.land/.22*Math.PI):0,sx=sc*(1+.07*l),sy=sc*(1-.1*l),on=Math.abs(it.x-px[i])<3,rb=ringBake(it.h?MYS:it.t);
     ctx.globalAlpha=.6;blit(ringShadow(),rx,it.y+13*sc,sc);ctx.globalAlpha=1;
     ctx.drawImage(rb.back,rx-rb.w*sx/2,it.y-rb.h*sy/2,rb.w*sx,rb.h*sy);
-    if(on)ctx.drawImage(seg,x-seg.w/2,it.y-15*sc,seg.w,22*sc);
+    if(on)ctx.drawImage(seg,x-seg.w/2,it.y-25*sy+1.5,seg.w,25*sy-1.5+7*sc);
     ctx.drawImage(rb.front,rx-rb.w*sx/2,it.y-rb.h*sy/2,rb.w*sx,rb.h*sy);
     if(it.h){const qy=it.y+14.5*sc;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.arc(rx,qy+1,6.4*sc,0,7);ctx.fill();ctx.fillStyle='#c8332f';ctx.beginPath();ctx.arc(rx,qy,6.2*sc,0,7);ctx.fill();ctx.strokeStyle='#ffd9c0';ctx.lineWidth=1;ctx.stroke();ctx.font='800 '+Math.round(10*sc)+'px "Baloo 2",sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText('?',rx,qy+3.6*sc)}
     if(it.rv>0){ctx.globalAlpha=it.rv/.4;ctx.fillStyle='#fff3b0';for(let q=0;q<6;q++){const a=q*1.047+clock*4;ctx.beginPath();ctx.arc(rx+Math.cos(a)*26*sc,it.y+Math.sin(a)*10*sc,2.2,0,7);ctx.fill()}ctx.globalAlpha=1}}

@@ -189,7 +189,13 @@ body.big #toast{font-size:18px}
 .aud-kid .btn{min-height:62px;font-size:22px;border-radius:22px}
 .aud-kid #bLang,.aud-kid #bVib,.aud-kid #bMus{display:none}
 .aud-kid .side{width:72px}
-.aud-kid #hud button{min-width:52px;min-height:52px}
+#hud{height:auto!important;top:8px!important;padding:0 8px!important;gap:6px!important;font-size:var(--hf,16px)!important;align-items:center}
+#hud .pill{flex:0 0 auto;height:2.55em;min-width:2.55em;padding:0 .8em;font-size:1em!important;border-radius:1.3em;gap:.4em;line-height:1;justify-content:center}
+#hud #home,#hud #mute,#hud #undo{width:2.55em;padding:0}
+#hud .sp{flex:1 1 0!important;min-width:0}
+#hud .coin{width:1.1em;height:1.1em;flex:0 0 auto}
+#hud #lvl{letter-spacing:.01em}
+.aud-kid #hud{--hf:17.5px}
 
 .btn,.side,.setR,.pad button{transition:transform .09s cubic-bezier(.3,1.6,.5,1),filter .09s}
 .btn:active,.side:active,.setR:active,.pad button:active{transform:scale(.93);filter:brightness(1.12)}
@@ -284,11 +290,11 @@ body.big #toast{font-size:18px}
 
 <script>
 {
-const W=400,H=760;
+const W=400;let H=760;
 const $=id=>document.getElementById(id);
 const stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d',{alpha:false});
 let S=1,DPR=1;
-function fit(){S=Math.min(innerWidth/W,innerHeight/H);DPR=Math.min(devicePixelRatio||1,window.DPRCAP||(window.DPRCAP=+localStorage.getItem('dprcap')||((navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=4?2:9)),2.5);stage.style.width=W*S+'px';stage.style.height=H*S+'px';cv.width=Math.round(W*S*DPR);cv.height=Math.round(H*S*DPR);SC={}}
+function fit(){H=Math.max(760,Math.min(900,Math.round(innerHeight*W/Math.max(1,innerWidth))));S=Math.min(innerWidth/W,innerHeight/H);DPR=Math.min(devicePixelRatio||1,window.DPRCAP||(window.DPRCAP=+localStorage.getItem('dprcap')||((navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=4?2:9)),2.5);stage.style.width=W*S+'px';stage.style.height=H*S+'px';cv.width=Math.round(W*S*DPR);cv.height=Math.round(H*S*DPR);SC={}}
 if(document.fonts)document.fonts.ready.then(()=>{SC={}});
 addEventListener('resize',fit);fit();
 
@@ -1192,6 +1198,14 @@ function perfTick(now){if(state!=='play'||document.hidden){pfLast=0;return}if(pf
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn,.side,.setR,.node,.pill,#hud button')){unlock();SFX.ui()}},true);
 /* coin count-up on win */
 function countUp(el,to,ms=650){const t0=performance.now();let lastV=-1;(function f(){const k=Math.min(1,(performance.now()-t0)/ms),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v;if(v!==lastV&&v%Math.max(1,Math.round(to/8))===0)SFX.coin();lastV=v;if(k<1)requestAnimationFrame(f)})()}
+
+/* HUD auto-fit: shrink HUD text until every pill fits on one row (narrow phones, large system font) */
+(function(){const H_=document.getElementById('hud');if(!H_)return;let busy=0;
+ window.fitHud=function(){if(busy||H_.classList.contains('hide'))return;busy=1;const kid=document.body.classList.contains('aud-kid')||document.documentElement.classList.contains('aud-kid');let f=kid?17.5:16;H_.style.setProperty('--hf',f+'px');
+  const over=()=>{let w=0,n=0;for(const c of H_.children){if(c.classList.contains('sp')||getComputedStyle(c).display==='none')continue;w+=c.getBoundingClientRect().width;n++}return w+(n)*6+16>H_.clientWidth};
+  let k=0;while(over()&&f>10&&k++<40){f-=.5;H_.style.setProperty('--hf',f+'px')}busy=0};
+ new MutationObserver(()=>requestAnimationFrame(fitHud)).observe(H_,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});
+ addEventListener('resize',()=>setTimeout(fitHud,60));setTimeout(fitHud,500)})();
 
 /* ===== ads & IAP layer: AdMob-ready bridge (window.AdBridge / window.IAPBridge from the native wrapper), web mock fallback ===== */
 save.ads=Object.assign({noAds:false,lastInter:0,winsSince:0,rwDay:'',rwN:0,shopFree:0},save.ads||{});

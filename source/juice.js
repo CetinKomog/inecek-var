@@ -46,3 +46,11 @@ function perfTick(now){if(state!=='play'||document.hidden){pfLast=0;return}if(pf
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn,.side,.setR,.node,.pill,#hud button')){unlock();SFX.ui()}},true);
 /* coin count-up on win */
 function countUp(el,to,ms=650){const t0=performance.now();let lastV=-1;(function f(){const k=Math.min(1,(performance.now()-t0)/ms),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v;if(v!==lastV&&v%Math.max(1,Math.round(to/8))===0)SFX.coin();lastV=v;if(k<1)requestAnimationFrame(f)})()}
+
+/* HUD auto-fit: shrink HUD text until every pill fits on one row (narrow phones, large system font) */
+(function(){const H_=document.getElementById('hud');if(!H_)return;let busy=0;
+ window.fitHud=function(){if(busy||H_.classList.contains('hide'))return;busy=1;const kid=document.body.classList.contains('aud-kid')||document.documentElement.classList.contains('aud-kid');let f=kid?17.5:16;H_.style.setProperty('--hf',f+'px');
+  const over=()=>{let w=0,n=0;for(const c of H_.children){if(c.classList.contains('sp')||getComputedStyle(c).display==='none')continue;w+=c.getBoundingClientRect().width;n++}return w+(n)*6+16>H_.clientWidth};
+  let k=0;while(over()&&f>10&&k++<40){f-=.5;H_.style.setProperty('--hf',f+'px')}busy=0};
+ new MutationObserver(()=>requestAnimationFrame(fitHud)).observe(H_,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});
+ addEventListener('resize',()=>setTimeout(fitHud,60));setTimeout(fitHud,500)})();

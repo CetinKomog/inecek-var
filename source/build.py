@@ -7,7 +7,9 @@ import re,sys
 import extras
 prog=open(B+'/music.js').read()+'\n'+open(B+'/prog.js').read()+'\n'+open(B+'/aud.js').read()+'\n'+open(B+'/juice.js').read()+'\n'+open(B+'/ads.js').read()+'\n'+frgen.frjs()
 import audg,frgen
-COMMON=[("function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;","function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;juTick(dt);perfTick(now);if(JU.stop>0){JU.stop-=dt;dt*=.12}"),
+COMMON=[("const W=400,H=760;","const W=400;let H=760;"),
+ ("function fit(){S=Math.min(innerWidth/W,innerHeight/H);","function fit(){H=Math.max(760,Math.min(900,Math.round(innerHeight*W/Math.max(1,innerWidth))));S=Math.min(innerWidth/W,innerHeight/H);"),
+("function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;","function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;juTick(dt);perfTick(now);if(JU.stop>0){JU.stop-=dt;dt*=.12}"),
  ("DPR=Math.min(devicePixelRatio||1,","DPR=Math.min(devicePixelRatio||1,window.DPRCAP||(window.DPRCAP=+localStorage.getItem('dprcap')||((navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=4?2:9)),")]
 AUDG={'inecek-var':audg.INECEK,'cay-ocagi':audg.CAY,'simitci':audg.SIMIT}
 css=open(B+'/shared.css').read()
