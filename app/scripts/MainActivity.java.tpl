@@ -12,6 +12,8 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Ignore the phone's system font size so the game's HUD/text keep their designed size.
+        if (getBridge() != null) getBridge().getWebView().getSettings().setTextZoom(100);
         EdgeToEdge.enable(this);
         hideSystemBars();
     }
