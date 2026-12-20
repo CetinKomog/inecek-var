@@ -1,22 +1,18 @@
-import os,sys
-B=os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0,B)
-for _g in ['inecek-var','cay-ocagi','simitci']:os.makedirs(B+'/../dist/'+_g,exist_ok=True)
 import frgen
 import re,sys
-import extras
-prog=open(B+'/music.js').read()+'\n'+open(B+'/prog.js').read()+'\n'+open(B+'/aud.js').read()+'\n'+open(B+'/juice.js').read()+'\n'+open(B+'/ads.js').read()+'\n'+frgen.frjs()
+sys.path.insert(0,'/home/claude');import extras
+prog=open('/home/claude/music.js').read()+'\n'+open('/home/claude/prog.js').read()+'\n'+open('/home/claude/aud.js').read()+'\n'+open('/home/claude/juice.js').read()+'\n'+open('/home/claude/ads.js').read()+'\n'+frgen.frjs()
 import audg,frgen
 COMMON=[("const W=400,H=760;","const W=400;let H=760;"),
  ("function fit(){S=Math.min(innerWidth/W,innerHeight/H);","function fit(){H=Math.max(760,Math.min(900,Math.round(innerHeight*W/Math.max(1,innerWidth))));S=Math.min(innerWidth/W,innerHeight/H);"),
 ("function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;","function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;juTick(dt);perfTick(now);if(JU.stop>0){JU.stop-=dt;dt*=.12}"),
  ("DPR=Math.min(devicePixelRatio||1,","DPR=Math.min(devicePixelRatio||1,window.DPRCAP||(window.DPRCAP=+localStorage.getItem('dprcap')||((navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=4?2:9)),")]
 AUDG={'inecek-var':audg.INECEK,'cay-ocagi':audg.CAY,'simitci':audg.SIMIT}
-css=open(B+'/shared.css').read()
+css=open('/home/claude/shared.css').read()
 css=css.replace('#0e131bf2','color-mix(in srgb,var(--m2) 95%,transparent)').replace('#0e131b00','transparent')
 css=css.replace('background:linear-gradient(#2a3342,#171c25)','background:linear-gradient(var(--c1),var(--c2))')
 css=css.replace('background:linear-gradient(#232a36ee,#10141bee)','background:linear-gradient(var(--c1),var(--c2))')
-shared_html=open(B+'/shared.html').read()
+shared_html=open('/home/claude/shared.html').read()
 WIN='''<div id="win" class="ov hide">
   <div class="stars" id="wStars"></div>
   <h2 id="wTitle"></h2>
@@ -49,7 +45,7 @@ def build(src,out,theme,glue,patches):
     js=re.findall(r'<script>(.*?)</script>',s,re.S)[-1]
     open('/tmp/g.js','w').write(js)
     t=s.replace('texts();gen(0);requestAnimationFrame(loop);','texts();gen(0);requestAnimationFrame(loop);\nwindow.__t={win:()=>{levelPax=40;finish(true)},openMap,combo:()=>{comboHit();comboHit();comboHit()},lose:()=>finish(false),lvl:i=>{cur=i;evMode=false;go();show("tip",false)},ev:()=>{evMode=true;cur=10;go()},mus:()=>[musKey,musStep,AC&&AC.state,MG&&MG.gain.value],x:s=>eval(s)};')
-    t=t.replace('window.__t={',open(B+'/sims.js').read()+'\nwindow.__t={',1)
+    t=t.replace('window.__t={',open('/home/claude/sims.js').read()+'\nwindow.__t={',1)
     open('/tmp/test_'+out.split('/')[-2]+'.html','w').write(t)
 
 # ---------------- İnecek Var ----------------
@@ -91,7 +87,7 @@ $('bAd').onclick=()=>{adUsed=true;addBay();state='play';show('lose',false);hud()
 $('boost').onclick=()=>{if(save.coins<100||bays.length>=6||state!=='play')return;unlock();save.coins-=100;store();addBay();snd(700,.1,'triangle',.1,1.5);hud()};
 $('mute').onclick=()=>{save.mute=!save.mute;store();hud()};
 '''.replace('BUSSVG',BUS.replace("'","\\'")).replace('INECEK_EXTRA',extras.inecek_extra)
-s0=open(B+'/base/inecek-var.html').read()
+s0=open('/home/claude/inecek-var/v2.html').read()
 gen_old=s0[s0.index("function gen(idx){"):s0.index("  const pool=[];for(let i=0;i<nl*per;i++)")]
 inecek_p=[
  (gen_old,"""function lvCfg(i){const hard=i%5===4;return{k:Math.min(6,3+Math.floor(i/6)+(hard&&i>4?1:0)),lanes:Math.min(5,3+Math.floor(i/5)),per:Math.min(5,3+Math.floor(i/9)+(hard&&i>4&&i<25?1:0)),big:i>=5,teyze:i>=10}}
@@ -161,7 +157,8 @@ function gen(idx){
  ("big:i>=5,teyze:i>=10,bus:i>=13}}","big:i>=5,teyze:i>=10,bus:i>=13,mix:2+Math.floor(i/10)+(hard&&i<20?1:0)}}"),
  ("bays=[null,null,null,null];","bays=[null,null,null];"),
 ]
-build(B+'/base/inecek-var.html',B+'/../dist/inecek-var/index.html',
+inecek_p+=[("g.fillStyle=gr;g.fillRect(x+1,y+1,42,28);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x+1,y+1,42,1.5);g.fillStyle='rgba(0,0,0,.08)';g.fillRect(x+1,y+27.5,42,1.5)}","g.fillStyle=gr;g.fillRect(x+1,y+1,42,28);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x+1,y+1,42,1.5);g.fillStyle='rgba(0,0,0,.08)';g.fillRect(x+1,y+27.5,42,1.5)}streetDeco(g,T);")]
+build('/home/claude/inecek-var/v2.html','/home/claude/inecek-var/index.html',
  '--a1:#ffe066;--a:#f5c518;--a2:#e0ad00;--ash:#a07e00;--atx:#3a2a00;--m1:#1d2532;--m2:#141a23;--c1:#2a3342;--c2:#171c25',inecek_glue,inecek_p)
 print('inecek ok')
 
@@ -248,7 +245,14 @@ cay_p=[
  ("let a=Math.min(n,ri(6,10));","let a=Math.min(n,ri(L.a0,L.a1));"),
  ("nc:i<6?3:4,big:i>=5,cof:i>=13}}","nc:i<6?3:4,big:i>=5,cof:i>=13,tray:Math.max(3,(i<3?5:i<20?4:3)-(hard&&i>4?1:0)),belt:i<3?5:4,sd:(i<3?2:i<20?3:4)+(hard?1:0),a0:i<3?6:8,a1:i<3?10:i<10?12:14}}"),
 ]
-build(B+'/base/cay-ocagi.html',B+'/../dist/cay-ocagi/index.html',
+cay_p+=[("g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=16;g.shadowOffsetY=6;rrg(g,X1-24","cayCloth(g,T);g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=16;g.shadowOffsetY=6;rrg(g,X1-24"),
+ ("gr=g.createLinearGradient(0,436,0,446);gr.addColorStop(0,'#a87445');gr.addColorStop(1,'#5a361c');","gr=g.createLinearGradient(0,436,0,446);gr.addColorStop(0,'#f0cf7a');gr.addColorStop(.45,'#b8832c');gr.addColorStop(1,'#5a3a10');"),
+ ("gr=g.createLinearGradient(0,446,0,H);gr.addColorStop(0,'#2f2a28');gr.addColorStop(1,'#1c1817');g.fillStyle=gr;g.fillRect(0,446,W,H-446);","cayTiles(g,446,512);"),
+ ("for(let i=0;i<14;i++){g.strokeStyle='rgba(255,255,255,.04)'","if(0)for(let i=0;i<14;i++){g.strokeStyle='rgba(255,255,255,.04)'"),
+ ("g.fillStyle='#161211';g.fillRect(0,512,W,H-512);g.fillStyle=gr;g.fillRect(0,512,W,8);","cayCab(g,T);"),
+ ("for(let i=0;i<cols.length;i++){const x=(i+.5)*W/cols.length;gr=g.createLinearGradient(0,520,0,H);","if(0)for(let i=0;i<cols.length;i++){const x=(i+.5)*W/cols.length;gr=g.createLinearGradient(0,520,0,H);"),
+]
+build('/home/claude/cay-ocagi/v3.html','/home/claude/cay-ocagi/index.html',
  '--a1:#ffd08a;--a:#f0a43a;--a2:#d98a1c;--ash:#a0600e;--atx:#2a1500;--m1:#2a1a12;--m2:#160e0a;--c1:#3a2a22;--c2:#1c120d',cay_glue,cay_p)
 print('cay ok')
 
@@ -317,7 +321,7 @@ simit_p=[
 ]
 SKY_NEW="  const T=curTh;let gr=g.createLinearGradient(0,40,0,232);gr.addColorStop(0,T.sky[0]);gr.addColorStop(.6,T.sky[1]);gr.addColorStop(1,T.sky[2]);g.fillStyle=gr;g.fillRect(0,0,W,240);\n  gr=g.createRadialGradient(T.sun[0],T.sun[1],4,T.sun[0],T.sun[1],95);gr.addColorStop(0,T.sun[2]);gr.addColorStop(.15,T.sun[3]);gr.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=gr;g.fillRect(T.sun[0]-100,T.sun[1]-100,200,200);\n  for(let k=0;k<7;k++){g.save();g.translate(T.sun[0],T.sun[1]);g.rotate(Math.PI*.5+(k-3)*.22);const rg=g.createLinearGradient(0,0,300,0);rg.addColorStop(0,T.sun[3]);rg.addColorStop(1,'rgba(255,255,255,0)');g.globalAlpha=.16;g.fillStyle=rg;g.beginPath();g.moveTo(0,0);g.lineTo(300,-16-k%2*8);g.lineTo(300,16+k%2*8);g.fill();g.restore()}\n  for(const[x,y,s]of[[70,118,1],[250,104,.8],[160,140,.6]]){for(const[a,b,r]of[[0,0,18],[20,-8,22],[42,0,16],[22,6,16]]){gr=g.createRadialGradient(x+a*s,y+b*s-4,2,x+a*s,y+b*s,r*s);gr.addColorStop(0,'rgba(255,255,255,'+T.cl+')');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(x+a*s,y+b*s,r*s,0,7);g.fill()}}\n  g.fillStyle=T.far;g.beginPath();g.moveTo(0,206);for(let x=0;x<=W;x+=20)g.lineTo(x,198+Math.sin(x*.05)*5+Math.sin(x*.13)*3);g.lineTo(W,232);g.lineTo(0,232);g.fill();\n  skyline(g,T.sk,0,160,400,66,T.sil,T.acc);\n  if(T.sea){gr=g.createLinearGradient(0,226,0,262);gr.addColorStop(0,T.sea[0]);gr.addColorStop(1,T.sea[1]);g.fillStyle=gr;g.fillRect(0,226,W,36);g.fillStyle='rgba(255,240,200,.35)';for(let i=0;i<22;i++)g.fillRect(T.sun[0]-45+Math.random()*90,230+Math.random()*28,4+Math.random()*10,1.4)}\n  else{gr=g.createLinearGradient(0,226,0,262);gr.addColorStop(0,T.ground[0]);gr.addColorStop(1,T.ground[1]);g.fillStyle=gr;g.fillRect(0,226,W,36);for(let i=0;i<16;i++){g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(Math.random()*W,236+Math.random()*22,10+Math.random()*12,3,0,0,7);g.fill()}}\n"
 
-sv=open(B+'/base/simitci.html').read()
+sv=open('/home/claude/simitci/v3.html').read()
 _a0=sv.index("  let gr=g.createLinearGradient(0,40,0,232);")
 _a1=sv.index("  gr=g.createLinearGradient(0,262,0,H);gr.addColorStop(0,'#9a6a3e');gr.addColorStop(1,'#6e4524');")
 simit_p.append((sv[_a0:_a1],SKY_NEW))
@@ -345,7 +349,9 @@ simit_p+=[ ("if(state==='play'&&!anyMove()){state='stuck';","if(state==='play'&&
  ("const n=poles.length,rows=n>6?2:1,per=Math.ceil(n/rows);","const n=poles.length,rows=n>6?2:1,per=Math.ceil(n/rows);RSC=per>5?.98:1.28;"),
  ("if(poles.length>=10)return false","if(poles.length>=12)return false"),
 ]
+simit_p+=[("  for(let y=262;y<H;y+=36){","  simBack(g,T);if(0)for(let y=262;y<H;y+=36){"),
+ ("function bgSpr(){return spr('bg'+save.lang+save.equip+curTh.id","function bgSpr(){return spr('bg'+save.lang+save.equip+curTh.id+py.join('_')")]
 simit_p.append(("  gr=g.createLinearGradient(0,262,0,H);gr.addColorStop(0,'#9a6a3e');gr.addColorStop(1,'#6e4524');","  gr=g.createLinearGradient(0,262,0,H);gr.addColorStop(0,T.wood[0]);gr.addColorStop(1,T.wood[1]);"))
-build(B+'/base/simitci.html',B+'/../dist/simitci/index.html',
+build('/home/claude/simitci/v3.html','/home/claude/simitci/index.html',
  '--a1:#ffcb78;--a:#f3b14e;--a2:#dc9426;--ash:#a0600e;--atx:#2a1500;--m1:#16304a;--m2:#0b1a2a;--c1:#1c3550;--c2:#0a1522',simit_glue,simit_p)
 print('simit ok')
